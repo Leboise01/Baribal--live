@@ -1,15 +1,5 @@
 /* Page photos : albums déroulants + lightbox — données dans data/photos.js */
 
-const TYPE_LABEL_PHOTOS = {
-  camp: "Camp",
-  "weekend-troupe": "Weekend troupe",
-  "weekend-patrouille": "Weekend patrouille",
-  sortie: "Sortie",
-  rentree: "Rentrée",
-  pelerinage: "Pèlerinage",
-  autre: "Activité",
-};
-
 function slug(titre) {
   return titre
     .toLowerCase()
@@ -17,17 +7,6 @@ function slug(titre) {
     .replace(/[\u0300-\u036f]/g, "")
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/(^-|-$)/g, "");
-}
-
-function inferType(titre) {
-  const t = titre.toLowerCase();
-  if (t.includes("camp")) return "camp";
-  if ((t.includes("week-end") || t.includes("weekend")) && t.includes("troupe")) return "weekend-troupe";
-  if ((t.includes("week-end") || t.includes("weekend")) && t.includes("patrouille")) return "weekend-patrouille";
-  if (t.includes("sortie")) return "sortie";
-  if (t.includes("rentr")) return "rentree";
-  if (t.includes("pelerinage") || t.includes("pèlerinage")) return "pelerinage";
-  return "autre";
 }
 
 const chevron = '<svg class="photo-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>';
@@ -219,7 +198,7 @@ function afficherAlbums() {
           <button class="photo-toggle" type="button" data-id="${a.id}" aria-expanded="${ouvert}">
             <div class="photo-thumb"><img src="${a.cover}" alt="" loading="lazy" /></div>
             <div class="photo-info">
-              <div class="type">${TYPE_LABEL_PHOTOS[a.type]} · ${a.images.length} photos</div>
+              <div class="photo-count">${a.images.length} photos</div>
               <h2>${a.title}</h2>
             </div>
             ${chevron}
@@ -266,7 +245,6 @@ function init() {
     .map((c) => ({
       id: slug(c.title),
       title: c.title,
-      type: inferType(c.title),
       cover: c.images[0],
       images: c.images,
     }));

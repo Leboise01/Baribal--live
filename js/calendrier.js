@@ -42,10 +42,9 @@ function renderTimeline() {
                 <div>
                   <div class="event-meta">
                     <span class="event-date">${item.dateLabel}</span>
-                    <span class="event-type">${TYPE_LABEL[item.type]}</span>
                     ${item.optional ? '<span class="event-optional">Optionnel</span>' : ""}
                   </div>
-                  <h3 class="event-title">${item.title}</h3>
+                  <h3 class="event-title">${item.title}${item.cate ? '<span class="event-cate-badge">cathé</span>' : ""}</h3>
                 </div>
               </div>
             </article>

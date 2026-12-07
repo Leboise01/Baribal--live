@@ -61,7 +61,7 @@ function afficherProchaineActivite() {
           </div>
           <h3>${next.title}</h3>
           <div class="next-card-meta">
-            <strong>${next.dateLabel}</strong> · ${TYPE_LABEL[next.type]}
+            <strong>${next.dateLabel}</strong>
           </div>
         </div>
         <div class="countdown">
